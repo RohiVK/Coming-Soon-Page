@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirTech | Website Under Upgrade - Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Interactive Particle Scatter Canvas -->
+  <canvas id="scatterCanvas"></canvas>
+
+  <!-- Ambient cool background light -->
+  <div class="ambient-glow"></div>
+
+  <div class="container">
+    <!-- Header / Brand -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-snowflake"></i>
+        </div>
+        <div class="brand-info">
+          <span class="brand-title">Air<span class="highlight">Tech</span></span>
+          <span class="brand-sub">AC SALES & SERVICE</span>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>Scheduled Website Upgrade</span>
+      </div>
+    </header>
+
+    <!-- Center Content -->
+    <main class="content">
+      <div class="badge">
+        <i class="fa-solid fa-wind"></i>
+        <span>Enhancing Your Cooling Experience</span>
+      </div>
+
+      <h1 class="main-heading">
+        Something Fresh Is <br>
+        <span class="gradient-text">Coming Soon.</span>
+      </h1>
+
+      <p class="description">
+        We're currently giving our website a complete overhaul to bring you seamless service booking, 
+        instant AC maintenance requests, and our latest lineup of energy-efficient cooling systems.
+      </p>
+
+      <!-- Clean Countdown -->
+      <div class="countdown-wrapper">
+        <div class="countdown-box">
+          <span class="number" id="days">00</span>
+          <span class="label">Days</span>
+        </div>
+        <span class="divider">:</span>
+        <div class="countdown-box">
+          <span class="number" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
+        <span class="divider">:</span>
+        <div class="countdown-box">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Mins</span>
+        </div>
+        <span class="divider">:</span>
+        <div class="countdown-box">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Secs</span>
+        </div>
+      </div>
+
+      <!-- Quick Notify & Contact Section -->
+      <div class="action-card">
+        <p class="action-title">Need immediate AC repair, installation, or servicing?</p>
+        
+        <div class="contact-links">
+          <a href="tel:+18005550199" class="contact-btn primary">
+            <i class="fa-solid fa-phone"></i>
+            <span>Call Service Hotline</span>
+          </a>
+          <a href="mailto:support@airtech.com" class="contact-btn secondary">
+            <i class="fa-regular fa-envelope"></i>
+            <span>Email Support</span>
+          </a>
+        </div>
+
+        <form id="notifyForm" class="notify-inline">
+          <input type="email" id="emailInput" placeholder="Get notified when we go live..." required>
+          <button type="submit" class="submit-pill">Notify Me</button>
+        </form>
+        <div id="notifySuccess" class="notify-msg hidden">
+          <i class="fa-solid fa-check"></i> Thanks! We'll notify you as soon as the site is back online.
+        </div>
+      </div>
+    </main>
+
+    <!-- Simple Clean Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 AirTech AC Sales & Service. All rights reserved.</p>
+      <div class="footer-badges">
+        <span><i class="fa-solid fa-screwdriver-wrench"></i> 24/7 Emergency Support Active</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,12 +1,10 @@
 /* ============================================================
-   AIRTECH - MINIMALIST EDITORIAL SCRIPT & PARTICLE SCATTER
+   AIRTECH - ATMOSPHERIC MIST & PARTICLE SCATTER
+   Delicate, organic mist motes that gently disperse on mouse interaction
 ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ------------------------------------------------------------
-  // 1. ATMOSPHERIC MIST & PARTICLE SCATTER CANVAS
-  // ------------------------------------------------------------
   const canvas = document.getElementById('scatterCanvas');
   const ctx = canvas.getContext('2d');
 
@@ -17,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mouse = {
     x: null,
     y: null,
-    radius: 130,       // Radius of scatter
-    scatterStrength: 10 // Soft dispersion force
+    radius: 130,       // Scatter radius
+    scatterStrength: 9 // Soft, natural air dispersion force
   };
 
   function resize() {
@@ -26,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     height = canvas.height = window.innerHeight;
   }
   resize();
+
   window.addEventListener('resize', () => {
     resize();
     initParticles();
@@ -41,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mouse.y = null;
   });
 
+  // Touch support for mobile devices
   window.addEventListener('touchmove', (e) => {
     if (e.touches.length > 0) {
       mouse.x = e.touches[0].clientX;
@@ -65,22 +65,20 @@ document.addEventListener('DOMContentLoaded', () => {
       this.originY = this.y;
       this.vx = 0;
       this.vy = 0;
-      this.baseSpeedX = (Math.random() - 0.5) * 0.4 + 0.15; // Slow drift right
-      this.baseSpeedY = - (Math.random() * 0.35 + 0.15);    // Slow drift upward like mist
+      this.baseSpeedX = (Math.random() - 0.5) * 0.35 + 0.12; // Gentle horizontal drift
+      this.baseSpeedY = - (Math.random() * 0.35 + 0.15);    // Slow upward drift like mountain mist
       this.size = Math.random() * 2.5 + 1.0;
-      // Soft monochromatic mist colors
-      this.isDark = Math.random() > 0.6;
+      this.isDark = Math.random() > 0.65;
       this.baseAlpha = Math.random() * 0.28 + 0.12;
-      this.friction = 0.93;
-      this.spring = 0.035;
+      this.friction = 0.94;
     }
 
     update() {
-      // Natural ambient mist movement
+      // Natural ambient drift
       this.originX += this.baseSpeedX;
       this.originY += this.baseSpeedY;
 
-      // Mouse scatter physics
+      // Mouse repulsion / scatter force
       if (mouse.x !== null && mouse.y !== null) {
         const dx = (this.originX + this.vx) - mouse.x;
         const dy = (this.originY + this.vy) - mouse.y;
@@ -94,11 +92,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Smooth dampening & return to airflow
+      // Smooth dampening
       this.vx *= this.friction;
       this.vy *= this.friction;
 
-      // Wrap around screen
+      // Wrap around edges seamlessly
       if (this.originY < -20) {
         this.reset();
       }
@@ -140,86 +138,5 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animate);
   }
   animate();
-
-  // ------------------------------------------------------------
-  // 2. DAYS LEFT COUNTER
-  // ------------------------------------------------------------
-  const targetDate = new Date();
-  targetDate.setDate(targetDate.getDate() + 35); // 35 Days target as shown in reference
-
-  function updateDaysLeft() {
-    const now = new Date();
-    const diffTime = targetDate - now;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    const daysEl = document.getElementById('daysLeft');
-    if (daysEl) {
-      daysEl.textContent = `${Math.max(0, diffDays)} DAYS LEFT`;
-    }
-  }
-  updateDaysLeft();
-
-  // ------------------------------------------------------------
-  // 3. NOTIFY ME FORM
-  // ------------------------------------------------------------
-  const notifyTriggerBtn = document.getElementById('notifyTriggerBtn');
-  const notifyForm = document.getElementById('notifyForm');
-  const emailInput = document.getElementById('emailInput');
-  const notifySuccess = document.getElementById('notifySuccess');
-
-  notifyTriggerBtn.addEventListener('click', () => {
-    notifyTriggerBtn.classList.add('hidden');
-    notifyForm.classList.remove('hidden');
-    emailInput.focus();
-  });
-
-  notifyForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (emailInput.value.trim()) {
-      notifyForm.classList.add('hidden');
-      notifySuccess.classList.remove('hidden');
-    }
-  });
-
-  // ------------------------------------------------------------
-  // 4. ABOUT & CONTACT MODALS
-  // ------------------------------------------------------------
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  const aboutModal = document.getElementById('aboutModal');
-  const contactModal = document.getElementById('contactModal');
-
-  const aboutBtn = document.getElementById('aboutBtn');
-  const contactBtn = document.getElementById('contactBtn');
-  const closeAbout = document.getElementById('closeAbout');
-  const closeContact = document.getElementById('closeContact');
-
-  function openModal(modal) {
-    modalBackdrop.classList.remove('hidden');
-    aboutModal.classList.add('hidden');
-    contactModal.classList.add('hidden');
-    modal.classList.remove('hidden');
-  }
-
-  function closeModal() {
-    modalBackdrop.classList.add('hidden');
-    aboutModal.classList.add('hidden');
-    contactModal.classList.add('hidden');
-  }
-
-  aboutBtn.addEventListener('click', () => openModal(aboutModal));
-  contactBtn.addEventListener('click', () => openModal(contactModal));
-  closeAbout.addEventListener('click', closeModal);
-  closeContact.addEventListener('click', closeModal);
-
-  modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeModal();
-    }
-  });
 
 });

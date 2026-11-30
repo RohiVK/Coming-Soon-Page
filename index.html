@@ -3,111 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AirTech | Website Under Upgrade - Coming Soon</title>
+  <title>AirTech | Coming Soon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Interactive Particle Scatter Canvas -->
+  <!-- Background Image & Atmospheric Fog Overlay -->
+  <div class="bg-image"></div>
+  <div class="fog-overlay"></div>
+
+  <!-- Interactive Subtle Mist / Particle Scatter Canvas -->
   <canvas id="scatterCanvas"></canvas>
 
-  <!-- Ambient cool background light -->
-  <div class="ambient-glow"></div>
-
-  <div class="container">
-    <!-- Header / Brand -->
-    <header class="header">
-      <div class="brand">
-        <div class="brand-icon">
-          <i class="fa-solid fa-snowflake"></i>
-        </div>
-        <div class="brand-info">
-          <span class="brand-title">Air<span class="highlight">Tech</span></span>
-          <span class="brand-sub">AC SALES & SERVICE</span>
-        </div>
+  <div class="page-container">
+    
+    <!-- Top Bar -->
+    <header class="top-nav">
+      <div class="nav-bracket left-bracket">
+        <span class="bracket-symbol">[</span>
+        <button class="nav-link" id="aboutBtn">ABOUT</button>
+        <span class="nav-sep">|</span>
+        <button class="nav-link" id="contactBtn">CONTACT</button>
+        <span class="bracket-symbol">]</span>
       </div>
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span>Scheduled Website Upgrade</span>
+
+      <div class="brand-center">
+        <!-- Minimalist geometric mark -->
+        <svg class="brand-symbol" viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polygon points="20,4 36,34 4,34" />
+          <line x1="12" y1="24" x2="28" y2="24" />
+        </svg>
+        <span class="brand-name">AIRTECH</span>
+      </div>
+
+      <div class="nav-bracket right-bracket">
+        <span class="bracket-symbol">[</span>
+        <span class="days-text" id="daysLeft">35 DAYS LEFT</span>
+        <span class="bracket-symbol">]</span>
       </div>
     </header>
 
-    <!-- Center Content -->
-    <main class="content">
-      <div class="badge">
-        <i class="fa-solid fa-wind"></i>
-        <span>Enhancing Your Cooling Experience</span>
-      </div>
-
-      <h1 class="main-heading">
-        Something Fresh Is <br>
-        <span class="gradient-text">Coming Soon.</span>
-      </h1>
-
-      <p class="description">
-        We're currently giving our website a complete overhaul to bring you seamless service booking, 
-        instant AC maintenance requests, and our latest lineup of energy-efficient cooling systems.
+    <!-- Main Content -->
+    <main class="hero-section">
+      <h1 class="hero-title">COMING SOON</h1>
+      <p class="hero-subtitle">
+        We're currently working on creating something fantastic.<br>
+        We'll be here soon, subscribe to be notified.
       </p>
 
-      <!-- Clean Countdown -->
-      <div class="countdown-wrapper">
-        <div class="countdown-box">
-          <span class="number" id="days">00</span>
-          <span class="label">Days</span>
-        </div>
-        <span class="divider">:</span>
-        <div class="countdown-box">
-          <span class="number" id="hours">00</span>
-          <span class="label">Hours</span>
-        </div>
-        <span class="divider">:</span>
-        <div class="countdown-box">
-          <span class="number" id="minutes">00</span>
-          <span class="label">Mins</span>
-        </div>
-        <span class="divider">:</span>
-        <div class="countdown-box">
-          <span class="number" id="seconds">00</span>
-          <span class="label">Secs</span>
-        </div>
-      </div>
+      <div class="notify-container">
+        <button class="btn-notify" id="notifyTriggerBtn">NOTIFY ME</button>
 
-      <!-- Quick Notify & Contact Section -->
-      <div class="action-card">
-        <p class="action-title">Need immediate AC repair, installation, or servicing?</p>
-        
-        <div class="contact-links">
-          <a href="tel:+18005550199" class="contact-btn primary">
-            <i class="fa-solid fa-phone"></i>
-            <span>Call Service Hotline</span>
-          </a>
-          <a href="mailto:support@airtech.com" class="contact-btn secondary">
-            <i class="fa-regular fa-envelope"></i>
-            <span>Email Support</span>
-          </a>
-        </div>
-
-        <form id="notifyForm" class="notify-inline">
-          <input type="email" id="emailInput" placeholder="Get notified when we go live..." required>
-          <button type="submit" class="submit-pill">Notify Me</button>
+        <form class="notify-form hidden" id="notifyForm">
+          <input type="email" id="emailInput" placeholder="Enter your email address" required>
+          <button type="submit" class="btn-submit">SUBMIT</button>
         </form>
-        <div id="notifySuccess" class="notify-msg hidden">
-          <i class="fa-solid fa-check"></i> Thanks! We'll notify you as soon as the site is back online.
-        </div>
+        <p class="notify-feedback hidden" id="notifySuccess">Thank you. You'll be the first to know.</p>
       </div>
     </main>
 
-    <!-- Simple Clean Footer -->
+    <!-- Footer -->
     <footer class="footer">
-      <p>&copy; 2026 AirTech AC Sales & Service. All rights reserved.</p>
-      <div class="footer-badges">
-        <span><i class="fa-solid fa-screwdriver-wrench"></i> 24/7 Emergency Support Active</span>
+      <p class="footer-copy">
+        AirTech AC Sales &amp; Service<br>
+        &copy; 2026. All Rights Reserved.
+      </p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:contact@airtech.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
       </div>
     </footer>
+
+  </div>
+
+  <!-- Minimalist Clean Modals for About & Contact -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    
+    <!-- About Modal -->
+    <div class="modal-box hidden" id="aboutModal">
+      <button class="modal-close" id="closeAbout">&times;</button>
+      <h2 class="modal-title">ABOUT AIRTECH</h2>
+      <div class="modal-divider"></div>
+      <p class="modal-text">
+        AirTech is a premier residential and commercial air conditioning sales, installation, 
+        and precision maintenance company. We specialize in high-efficiency climate control systems, 
+        ductless mini-splits, and rapid emergency diagnostics.
+      </p>
+      <p class="modal-text">
+        We are currently upgrading our digital presence to offer instantaneous appointment scheduling, 
+        transparent warranty management, and online equipment ordering.
+      </p>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-box hidden" id="contactModal">
+      <button class="modal-close" id="closeContact">&times;</button>
+      <h2 class="modal-title">DIRECT CONTACT</h2>
+      <div class="modal-divider"></div>
+      <p class="modal-text">
+        For urgent cooling repairs, seasonal maintenance, or sales inquiries while our website is being updated:
+      </p>
+      <div class="contact-details">
+        <div class="contact-line">
+          <strong>PHONE:</strong> <a href="tel:+18005550199">+1 (800) 555-0199</a>
+        </div>
+        <div class="contact-line">
+          <strong>EMAIL:</strong> <a href="mailto:service@airtech.com">service@airtech.com</a>
+        </div>
+        <div class="contact-line">
+          <strong>HOURS:</strong> Mon - Sat: 8:00 AM – 7:00 PM (24/7 Emergency Line)
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script src="script.js"></script>
